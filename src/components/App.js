@@ -23,7 +23,7 @@ class App extends Component {
 		if (this.state.renderBall) {
 		    return <div className="ball" style={{...this.state.ballPosition,left:`${this.state.posi}px`,...this.state.ballDesign,position:"absolute"}}></div>
 		} else {
-		    return <button onClick={this.buttonClickHandler} >Start</button>
+		    return <button className="start" onClick={this.buttonClickHandler} >Start</button>
 		}
     }
 
