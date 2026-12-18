@@ -6,19 +6,22 @@ class App extends Component {
         super(props)
         this.state = {
             renderBall: false,
-            posi : 0,
-            ballPosition: { left: "0px" }
+            posi : 237,
+            ballPosition: { left: "0px" },
+            ballDesign: {width:"50px",height:"50px",borderRadius:"2rem",backgroundColor:"black"}
         };
         this.renderChoice = this.renderBallOrButton.bind(this)
         this.buttonClickHandler = this.buttonClickHandler.bind(this)
     };
 
     buttonClickHandler() {
-   
+        this.setState({
+            renderBall : true
+        })
    }
     renderBallOrButton() {
 		if (this.state.renderBall) {
-		    return <div className="ball" style={this.state.ballPosition}></div>
+		    return <div className="ball" style={{...this.state.ballPosition,left:`${this.state.posi}px`,...this.state.ballDesign,position:"absolute"}}></div>
 		} else {
 		    return <button onClick={this.buttonClickHandler} >Start</button>
 		}
@@ -26,7 +29,14 @@ class App extends Component {
 
     // bind ArrowRight keydown event
     componentDidMount() {
-      
+      window.addEventListener("keydown",(e)=>{
+        if(e.key === "ArrowRight"){
+            this.setState({
+                posi : this.state.posi + 5
+            })
+            console.log(this.state.posi);
+        }
+      })
     }
 
     render() {
